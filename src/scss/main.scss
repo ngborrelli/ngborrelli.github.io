@@ -1,0 +1,38 @@
+// =============================================================================
+// Punto de entrada SCSS
+// Arquitectura modular: abstracts → base → componentes → layout.
+// El orden importa: los tokens y el reset siempre van primero.
+// =============================================================================
+
+@use 'abstracts';
+
+// Base
+@use 'base/fonts';
+@use 'base/root';
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/utilities';
+@use 'base/motion';
+
+// Componentes
+@use 'components/icons';
+@use 'components/buttons';
+@use 'components/badges';
+@use 'components/tags';
+@use 'components/cards';
+@use 'components/forms';
+@use 'components/drawer';
+@use 'components/progress';
+@use 'components/back-to-top';
+@use 'components/lang-switch';
+
+// Layout
+@use 'layout/header';
+@use 'layout/hero';
+@use 'layout/about';
+@use 'layout/experience';
+@use 'layout/projects';
+@use 'layout/skills';
+@use 'layout/education';
+@use 'layout/contact';
+@use 'layout/footer';

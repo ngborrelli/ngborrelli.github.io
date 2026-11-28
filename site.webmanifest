@@ -1,0 +1,34 @@
+{
+  "name": "Nicolás G. Borrelli — Portfolio profesional",
+  "short_name": "N. Borrelli",
+  "description": "Portfolio de Nicolás G. Borrelli, desarrollador front-end con experiencia en back-end, IA y AWS Certified Cloud Practitioner.",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f8f9",
+  "theme_color": "#f7f8f9",
+  "categories": ["portfolio", "business", "productivity"],
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "nicolas-borrelli-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio profesional de Nicolás G. Borrelli — HTML5, SCSS modular y Vanilla JavaScript.",
+  "type": "module",
+  "scripts": {
+    "build:css": "sass src/scss/main.scss assets/css/main.css --style=expanded --source-map",
+    "build:css:min": "sass src/scss/main.scss assets/css/main.min.css --style=compressed --no-source-map",
+    "build": "npm run build:css && npm run build:css:min",
+    "dev:css": "sass --watch src/scss/main.scss:assets/css/main.css --style=expanded --source-map",
+    "serve": "node scripts/serve.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "assets": "node scripts/generate-assets.mjs"
+  },
+  "devDependencies": {
+    "sass": "^1.107.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

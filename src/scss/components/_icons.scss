@@ -1,0 +1,64 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Iconografía
+// Los símbolos viven una sola vez en el sprite SVG del HTML y se reutilizan
+// con <use>. Esto evita duplicar paths y mantiene el marcado legible.
+// =============================================================================
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.125em;
+}
+
+.icon--sm {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.icon--lg {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.icon--xl {
+  width: 1.6em;
+  height: 1.6em;
+}
+
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-canvas);
+  color: var(--color-ink-soft);
+}
+
+.icon-box--surface {
+  background: var(--color-surface);
+}
+
+.icon-box--accent {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Icono — Nicolás G. Borrelli</title>
+    <style>
+      /* =====================================================================
+        Icono base para favicons y PWA. Se captura a distintos tamaños con
+        Chrome headless. Sin el parámetro ?bg=1 conserva las esquinas
+        transparentes (útil para favicon-32.png).
+        ===================================================================== */
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+
+      html.has-bg,
+      html.has-bg body {
+        background: #111214;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+      }
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+    <script>
+      if (new URLSearchParams(window.location.search).has('bg')) {
+        document.documentElement.classList.add('has-bg');
+      }
+    </script>
+  </head>
+
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 512 512"
+      role="img"
+      aria-label="Monograma NB de Nicolás G. Borrelli"
+    >
+      <rect width="512" height="512" rx="112" fill="#111214" />
+      <rect
+        x="26"
+        y="26"
+        width="460"
+        height="460"
+        rx="88"
+        fill="none"
+        stroke="#f7f8f9"
+        stroke-opacity="0.1"
+        stroke-width="2"
+      />
+      <path
+        d="M150 356V156l212 200V156"
+        fill="none"
+        stroke="#f7f8f9"
+        stroke-width="46"
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+      />
+      <circle cx="392" cy="372" r="28" fill="#059669" />
+    </svg>
+  </body>
+</html>

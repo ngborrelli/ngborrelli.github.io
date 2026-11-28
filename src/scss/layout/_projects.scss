@@ -1,0 +1,94 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Proyectos y casos de trabajo
+// =============================================================================
+
+.projects__grid {
+  --grid-min: 18rem;
+  --grid-gap: 1.1rem;
+}
+
+.project-card {
+  @include card-base;
+  display: flex;
+  flex-direction: column;
+  min-height: 19rem;
+  padding: clamp(1.4rem, 2.6vw, 1.9rem);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+
+  @include hover {
+    transform: translateY(-4px);
+    border-color: var(--color-line-strong);
+    box-shadow: var(--shadow-card);
+
+    .project-card__index {
+      color: var(--color-accent);
+    }
+
+    .link-arrow .icon {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.project-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.project-card__index {
+  color: var(--color-muted-soft);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  transition: color var(--transition-base);
+}
+
+.project-card__title {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.35rem, 2.1vw, 1.55rem);
+}
+
+.project-card__description {
+  margin-bottom: 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.project-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  margin-top: auto;
+  border-top: 1px solid var(--color-line);
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.project-card__tag {
+  padding: 0.22rem 0.45rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  background: var(--color-canvas);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+}

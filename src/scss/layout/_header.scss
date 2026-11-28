@@ -1,0 +1,185 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Cabecera fija
+// =============================================================================
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: rgba(247, 248, 249, 0.86);
+  border-bottom: 1px solid var(--color-line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.site-header.is-scrolled {
+  background: rgba(247, 248, 249, 0.94);
+  box-shadow: 0 10px 30px -28px rgba(17, 18, 20, 0.5);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-height);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+
+  @include focus-ring;
+}
+
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+
+  @include hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+}
+
+.brand__text {
+  overflow: hidden;
+  color: var(--color-ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  @include respond-max(sm) {
+    display: none;
+  }
+}
+
+.site-nav {
+  display: none;
+
+  @include respond-to(lg) {
+    display: block;
+  }
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 1.6vw, 1.5rem);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--transition-base);
+  }
+
+  @include focus-ring;
+
+  @include hover {
+    color: var(--color-ink);
+
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+
+  &[aria-current='location'] {
+    color: var(--color-ink);
+
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.site-header__cta {
+  display: none;
+
+  @include respond-to(sm) {
+    display: inline-flex;
+  }
+
+  // Entre 1024 y 1280 px conviene priorizar la navegación completa y el
+  // selector de idioma; el CTA reaparece cuando vuelve a haber margen.
+  @include respond-to(lg) {
+    display: none;
+  }
+
+  @include respond-to(xl) {
+    display: inline-flex;
+  }
+}
+
+.menu-toggle {
+  @include respond-to(lg) {
+    display: none;
+  }
+}
+
+// Ajuste del header en pantallas muy pequeñas.
+@include respond-max(sm) {
+  :root {
+    --header-height: 4.25rem;
+  }
+
+  .brand__mark {
+    width: 2rem;
+    height: 2rem;
+  }
+}

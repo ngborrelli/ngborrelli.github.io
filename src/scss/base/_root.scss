@@ -1,0 +1,76 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Variables CSS globales
+// Permiten reutilizar tokens desde cualquier componente y facilitan un futuro
+// cambio de tema sin tocar la implementación de cada sección.
+// =============================================================================
+
+:root {
+  color-scheme: light;
+
+  // Color
+  --color-canvas: #{$color-canvas};
+  --color-surface: #{$color-surface};
+  --color-surface-subtle: #{$color-surface-subtle};
+  --color-surface-strong: #{$color-surface-strong};
+  --color-ink: #{$color-ink};
+  --color-ink-soft: #{$color-ink-soft};
+  --color-muted: #{$color-muted};
+  --color-muted-soft: #{$color-muted-soft};
+  --color-line: #{$color-line};
+  --color-line-strong: #{$color-line-strong};
+  --color-accent: #{$color-accent};
+  --color-accent-strong: #{$color-accent-strong};
+  --color-accent-soft: #{$color-accent-soft};
+  --color-accent-line: #{$color-accent-line};
+  --color-amber: #{$color-amber};
+  --color-amber-soft: #{$color-amber-soft};
+  --color-amber-line: #{$color-amber-line};
+  --color-danger: #{$color-danger};
+  --color-danger-soft: #{$color-danger-soft};
+  // Blanco y negro deben existir también como variables CSS: varios
+  // componentes los usan sobre fondos oscuros y, si faltan, el texto hereda
+  // el color del contexto y queda ilegible.
+  --color-white: #{$color-white};
+  --color-black: #{$color-black};
+  --color-focus: #{$color-accent};
+  --color-selection-bg: #{$color-ink};
+  --color-selection-text: #{$color-white};
+
+  // Tipografía
+  --font-serif: #{$font-serif};
+  --font-sans: #{$font-sans};
+  --font-mono: #{$font-mono};
+
+  // Layout
+  --container-max: #{$container-max};
+  --container-padding: #{$container-padding};
+  --section-space: #{$section-space};
+  --header-height: 5rem;
+
+  // Radios
+  --radius-xs: #{$radius-xs};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-xl: #{$radius-xl};
+  --radius-2xl: #{$radius-2xl};
+  --radius-pill: #{$radius-pill};
+
+  // Sombras
+  --shadow-xs: #{$shadow-xs};
+  --shadow-sm: #{$shadow-sm};
+  --shadow-card: #{$shadow-card};
+  --shadow-float: #{$shadow-float};
+
+  // Movimiento
+  --ease-out: #{$ease-out};
+  --ease-soft: #{$ease-soft};
+  --transition-fast: #{$transition-fast};
+  --transition-base: #{$transition-base};
+  --transition-slow: #{$transition-slow};
+
+  // Decoración
+  --grid-line: rgba(17, 18, 20, 0.045);
+}

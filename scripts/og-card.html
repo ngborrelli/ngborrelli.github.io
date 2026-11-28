@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tarjeta Open Graph — Nicolás G. Borrelli</title>
+    <style>
+      /* =====================================================================
+        Tarjeta 1200 × 630 para Open Graph, Twitter y WhatsApp.
+        Se renderiza con Chrome headless desde scripts/generate-assets.mjs.
+        ===================================================================== */
+      @font-face {
+        font-family: 'Playfair Display';
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: block;
+        src: url('../assets/fonts/playfair-display-latin.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Playfair Display';
+        font-style: italic;
+        font-weight: 400 900;
+        font-display: block;
+        src: url('../assets/fonts/playfair-display-italic-latin.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 200 800;
+        font-display: block;
+        src: url('../assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+      }
+
+      :root {
+        --ink: #111214;
+        --ink-soft: #2a2d31;
+        --muted: #5d6269;
+        --line: #d9dde2;
+        --surface: #f7f8f9;
+        --accent: #047857;
+        --accent-bright: #059669;
+        --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 86% 10%, rgba(5, 150, 105, 0.14), transparent 36%),
+          radial-gradient(circle at 6% 96%, rgba(5, 150, 105, 0.08), transparent 40%),
+          var(--surface);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .og {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 1200px;
+        height: 630px;
+        padding: 58px 68px 52px;
+        overflow: hidden;
+      }
+
+      /* Retícula editorial muy sutil */
+      .og::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(17, 18, 20, 0.035) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(17, 18, 20, 0.035) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 88%);
+        pointer-events: none;
+      }
+
+      .og__frame {
+        position: absolute;
+        inset: 26px;
+        border: 1px solid rgba(17, 18, 20, 0.11);
+        border-radius: 3px;
+        pointer-events: none;
+      }
+
+      .og__frame::before,
+      .og__frame::after {
+        content: '';
+        position: absolute;
+        width: 26px;
+        height: 26px;
+        border-color: var(--accent);
+        border-style: solid;
+      }
+
+      .og__frame::before {
+        top: -1px;
+        left: -1px;
+        border-width: 2px 0 0 2px;
+      }
+
+      .og__frame::after {
+        right: -1px;
+        bottom: -1px;
+        border-width: 0 2px 2px 0;
+      }
+
+      .og__watermark {
+        position: absolute;
+        right: -32px;
+        bottom: -196px;
+        color: rgba(17, 18, 20, 0.032);
+        font-family: var(--serif);
+        font-size: 560px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.09em;
+        user-select: none;
+        pointer-events: none;
+      }
+
+      .og__top,
+      .og__main,
+      .og__bottom {
+        position: relative;
+        z-index: 1;
+      }
+
+      .og__top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .og__brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .og__mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: var(--ink);
+        color: #fff;
+        font-family: var(--serif);
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .og__mark::after {
+        content: '';
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-bright);
+      }
+
+      .og__brand-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .og__brand-copy small {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .og__brand-copy strong {
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .og__meta {
+        padding-top: 4px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        line-height: 1.7;
+        text-align: right;
+        text-transform: uppercase;
+      }
+
+      .og__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 18px;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .og__eyebrow::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-bright);
+        box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.13);
+      }
+
+      .og__title {
+        max-width: 940px;
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 94px;
+        font-weight: 500;
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+      }
+
+      .og__title-line {
+        display: block;
+      }
+
+      .og__title em {
+        color: var(--accent);
+        font-style: italic;
+        font-weight: 500;
+      }
+
+      .og__title .og__dot {
+        color: var(--accent-bright);
+        font-style: normal;
+      }
+
+      .og__role {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 22px 0 0;
+        color: var(--ink-soft);
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .og__role::before {
+        content: '';
+        width: 42px;
+        height: 2px;
+        background: var(--accent);
+      }
+
+      .og__role span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .og__bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .og__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-width: 760px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .og__tags li {
+        padding: 8px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink-soft);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .og__tags li:first-child {
+        border-color: rgba(4, 120, 87, 0.32);
+        background: rgba(236, 253, 245, 0.86);
+        color: var(--accent);
+      }
+
+      .og__url {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 5px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.07em;
+        white-space: nowrap;
+      }
+
+      .og__url strong {
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="og">
+      <div class="og__frame" aria-hidden="true"></div>
+      <span class="og__watermark" aria-hidden="true">NB</span>
+
+      <header class="og__top">
+        <div class="og__brand">
+          <span class="og__mark" aria-hidden="true">NB</span>
+          <span class="og__brand-copy">
+            <small>Portfolio profesional</small>
+            <strong>Nicolás G. Borrelli</strong>
+          </span>
+        </div>
+
+        <p class="og__meta">
+          Buenos Aires · AR<br />
+          Edición 2026
+        </p>
+      </header>
+
+      <main class="og__main">
+        <p class="og__eyebrow">Frontend &amp; Cloud Developer</p>
+
+        <h1 class="og__title">
+          <span class="og__title-line">Nicolás G.</span>
+          <span class="og__title-line"><em>Borrelli</em><span class="og__dot">.</span></span>
+        </h1>
+
+        <p class="og__role">
+          HTML · CSS · SASS · JavaScript · React · APIs REST · SQL
+          <span>· AWS Certified</span>
+        </p>
+      </main>
+
+      <footer class="og__bottom">
+        <ul class="og__tags" aria-label="Tecnologías principales">
+          <li>AWS CLF-C02</li>
+          <li>Frontend</li>
+          <li>ReactJS</li>
+          <li>APIs REST</li>
+          <li>IA</li>
+          <li>Cloud</li>
+        </ul>
+
+        <p class="og__url">
+          <strong>ngborrelli.github.io</strong>
+          <span>Portfolio · CV · Contacto</span>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

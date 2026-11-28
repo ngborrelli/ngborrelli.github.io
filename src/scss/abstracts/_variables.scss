@@ -1,0 +1,95 @@
+// =============================================================================
+// Tokens de diseño
+// Una única fuente de verdad para color, tipografía, ritmo y profundidad.
+// =============================================================================
+
+// Paleta ----------------------------------------------------------------------
+$color-canvas: #f7f8f9;
+$color-surface: #ffffff;
+$color-surface-subtle: #f1f3f4;
+$color-surface-strong: #e9ecef;
+$color-ink: #111214;
+$color-ink-soft: #2a2d31;
+$color-muted: #5d6269;
+// Oscurecido para cumplir contraste AA (4.5:1) sobre canvas/superficies claras.
+$color-muted-soft: #686e75;
+$color-line: #e3e6e9;
+$color-line-strong: #cdd2d8;
+$color-accent: #047857;
+$color-accent-strong: #065f46;
+$color-accent-soft: #ecfdf5;
+$color-accent-line: #a7f3d0;
+$color-amber: #b45309;
+$color-amber-soft: #fffbeb;
+$color-amber-line: #fde68a;
+$color-danger: #b91c1c;
+$color-danger-soft: #fef2f2;
+$color-white: #ffffff;
+$color-black: #000000;
+
+// Tipografía ------------------------------------------------------------------
+$font-serif: 'Playfair Display', 'Iowan Old Style', 'Palatino Linotype', Palatino,
+  Georgia, serif;
+$font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
+  Helvetica, Arial, sans-serif;
+$font-mono: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas,
+  'Liberation Mono', monospace;
+
+// Breakpoints -----------------------------------------------------------------
+$breakpoints: (
+  xs: 30rem,
+  sm: 40rem,
+  md: 48rem,
+  lg: 64rem,
+  xl: 80rem,
+  xxl: 90rem,
+);
+
+// Layout ----------------------------------------------------------------------
+$container-max: 75rem;
+$container-padding: clamp(1.25rem, 4vw, 2.5rem);
+// Ritmo vertical entre secciones: ~50% menos que la escala editorial original
+// para evitar huecos excesivos sin perder aire entre bloques.
+$section-space: clamp(2rem, 4vw, 3.5rem);
+
+// Escala de espaciado ---------------------------------------------------------
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.25rem;
+$space-6: 1.5rem;
+$space-8: 2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+$space-16: 4rem;
+$space-20: 5rem;
+$space-24: 6rem;
+
+// Radios ----------------------------------------------------------------------
+$radius-xs: 0.375rem;
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$radius-xl: 1.5rem;
+$radius-2xl: 2rem;
+$radius-pill: 999px;
+
+// Sombras ---------------------------------------------------------------------
+$shadow-xs: 0 1px 2px rgba(17, 18, 20, 0.04);
+$shadow-sm: 0 8px 24px -18px rgba(17, 18, 20, 0.24);
+$shadow-card: 0 24px 48px -28px rgba(17, 18, 20, 0.28);
+$shadow-float: 0 18px 40px -24px rgba(17, 18, 20, 0.35);
+
+// Movimiento ------------------------------------------------------------------
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+$transition-fast: 160ms $ease-soft;
+$transition-base: 240ms $ease-soft;
+$transition-slow: 560ms $ease-out;
+
+// Capas -----------------------------------------------------------------------
+$z-back-to-top: 40;
+$z-header: 50;
+$z-drawer: 100;
+$z-skip-link: 120;

@@ -1,0 +1,11 @@
+@use 'sass:math';
+
+// Convierte píxeles a rem manteniendo una base de 16px.
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+// Convierte píxeles a em respecto a un contexto tipográfico.
+@function em($px, $context: 16) {
+  @return math.div($px, $context) * 1em;
+}

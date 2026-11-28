@@ -1,0 +1,10 @@
+# Robots.txt — Nicolás G. Borrelli
+# Reemplazar el dominio de ejemplo por el dominio final antes de publicar.
+
+User-agent: *
+Allow: /
+
+# El CV imprimible es una versión auxiliar del portfolio.
+Disallow: /cv.html
+
+Sitemap: https://ngborrelli.github.io/sitemap.xml

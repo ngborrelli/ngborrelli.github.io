@@ -1,0 +1,155 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Botones
+// =============================================================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+
+  @include focus-ring;
+
+  .icon {
+    transition: transform var(--transition-base);
+  }
+
+  @include hover {
+    .icon--arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .icon--down {
+      transform: translateY(2px);
+    }
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.btn--primary {
+  background: var(--color-ink);
+  color: var(--color-white);
+  box-shadow: var(--shadow-xs);
+
+  @include hover {
+    background: #26292e;
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.btn--outline {
+  border-color: var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  @include hover {
+    border-color: var(--color-ink);
+    background: var(--color-surface);
+  }
+}
+
+.btn--ghost {
+  padding-inline: 0.4rem;
+  color: var(--color-muted);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 0.35em;
+
+  @include hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-ink);
+  }
+}
+
+.btn--sm {
+  padding: 0.7rem 1rem;
+  font-size: 0.625rem;
+}
+
+.btn--lg {
+  padding: 1.05rem 1.6rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--accent {
+  background: var(--color-accent);
+  color: var(--color-white);
+
+  @include hover {
+    background: var(--color-accent-strong);
+  }
+}
+
+// Botón de icono cuadrado, reutilizado en header y drawer.
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+
+  @include focus-ring;
+
+  @include hover {
+    border-color: var(--color-line-strong);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+}
+
+// Enlace con flecha, usado al pie de las tarjetas de proyecto.
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  .icon {
+    transition: transform var(--transition-base);
+  }
+
+  @include hover {
+    .icon {
+      transform: translate(2px, -2px);
+    }
+  }
+}

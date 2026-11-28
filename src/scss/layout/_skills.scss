@@ -1,0 +1,112 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Habilidades y stack técnico
+// =============================================================================
+
+.skills__grid {
+  --grid-min: 17rem;
+  --grid-gap: 1rem;
+}
+
+.skill-card {
+  @include card-base;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 2.6vw, 1.9rem);
+  background: var(--color-canvas);
+  box-shadow: none;
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
+
+  @include hover {
+    transform: translateY(-3px);
+    border-color: var(--color-line-strong);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.skill-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.skill-card__label {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skill-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+}
+
+.skill-card__title {
+  margin-bottom: 1rem;
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+}
+
+.skill-card__tags {
+  margin-bottom: 1.25rem;
+}
+
+.skill-card__note {
+  padding-top: 0.85rem;
+  margin-top: auto;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+// Idiomas --------------------------------------------------------------------
+.language-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.language-list__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed var(--color-line);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  strong {
+    color: var(--color-ink-soft);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  span {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.02em;
+    text-align: right;
+  }
+}

@@ -1,0 +1,171 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Contacto
+// =============================================================================
+
+.contact__grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+
+  @include respond-to(lg) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+.contact__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  @include respond-to(lg) {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+  }
+}
+
+.contact__title {
+  margin-bottom: 0.25rem;
+  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+}
+
+.contact__lead {
+  max-width: 34rem;
+  color: var(--color-muted);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.75;
+}
+
+.contact__availability {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.contact-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+
+  @include focus-ring;
+
+  @include hover {
+    border-color: var(--color-line-strong);
+    transform: translateX(3px);
+    box-shadow: var(--shadow-xs);
+  }
+}
+
+// La ubicación no es un enlace: conserva la superficie sin sugerir interacción.
+.contact-card--static {
+  @include hover {
+    border-color: var(--color-line);
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.contact-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-canvas);
+  color: var(--color-ink-soft);
+}
+
+.contact-card__copy {
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+
+  small {
+    color: var(--color-muted-soft);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  strong {
+    overflow: hidden;
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.contact-card__arrow {
+  margin-left: auto;
+  color: var(--color-muted-soft);
+}
+
+.contact__direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.contact__form-wrap {
+  @include card-base;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--color-surface);
+}
+
+.contact__form-title {
+  margin-bottom: 0.3rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+}
+
+.contact__form-lead {
+  margin-bottom: 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.contact__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding-top: 0.9rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted-soft);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+
+  .icon {
+    margin-top: 0.15em;
+    color: var(--color-accent);
+  }
+}

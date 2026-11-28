@@ -1,0 +1,50 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Tags de tecnologías
+// =============================================================================
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tag {
+  @include tag-base;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+
+  @include hover {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+}
+
+.tag--surface {
+  background: var(--color-surface);
+}
+
+.tag--accent {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.tag--mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+// Variante compacta para listas densas.
+.tag-list--tight {
+  gap: 0.3rem;
+
+  .tag {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.6875rem;
+  }
+}
